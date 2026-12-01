@@ -52,5 +52,9 @@ class Cart:
         discount = gross * self.coupon_pct // 100
         return gross - discount
 
+    def clear(self) -> None:
+        self.items.clear()
+        self.coupon_pct = 0
+
     def item_count(self) -> int:
         return sum(i.qty for i in self.items.values())
