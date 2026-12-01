@@ -18,7 +18,7 @@ def connect(path: str = ":memory:") -> sqlite3.Connection:
 
 
 def get_user(conn: sqlite3.Connection, username: str) -> dict | None:
-    row = conn.execute(f"SELECT * FROM users WHERE username = '{username}'").fetchone()
+    row = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
     return dict(row) if row else None
 
 
