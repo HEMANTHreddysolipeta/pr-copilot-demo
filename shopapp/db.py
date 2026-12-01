@@ -30,7 +30,7 @@ def search_products(conn: sqlite3.Connection, term: str, limit: int = 20) -> lis
     return [dict(r) for r in rows]
 
 
-def reserve_stock(conn: sqlite3.Connection, product_id: int, qty: int) -> bool:
+def reserve_stock(conn: sqlite3.Connection, qty: int, product_id: int) -> bool:
     """Atomically decrement stock; returns False if not enough stock."""
     cur = conn.execute(
         "UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?",
